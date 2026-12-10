@@ -110,7 +110,7 @@ jobs:
     # Type3 사용자 화면은 vars.DEPLOY_ZIP에 업로더를 지정하고 METAFRM_UPLOADER_KEY를 secrets에 설정해야 합니다.
     - name: Change METAFRM_UPLOADMODULE
       shell: pwsh
-      if: ${{ env.DLL_ID != '' }}
+      if: ${{ env.DLL_ID != '' && env.DLL_ID != '0' }}
       run: |
         "METAFRM_UPLOADMODULE=${{vars.DEPLOY_ZIP}}" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
         "UPLOADMODULE_ACCESSKEY=${{secrets.METAFRM_UPLOADER_KEY}}" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
